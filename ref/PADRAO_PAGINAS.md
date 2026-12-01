@@ -2,7 +2,7 @@
 
 Padrao visual e estrutural para o curso de Producao Audiovisual com IA.
 
-**Hospedagem:** GitHub Pages (https://linnoff88-dev.github.io/arckhe-VisionPro)
+**Hospedagem:** GitHub Pages (https://linnoff88-dev.github.io/arckhe-visionpro)
 
 ---
 
