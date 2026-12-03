@@ -125,7 +125,7 @@ Visivel:     Em TODAS as paginas
           <span class="font-bold text-lg hidden sm:inline">Dashboard Mastery</span>
         </a>
         <span class="text-neutral-600">|</span>
-        <a href="https://ARCKHÉ AI" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
+        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
       </div>
 
       <!-- Trilhas + Theme Toggle -->
