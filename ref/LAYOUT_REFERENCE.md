@@ -92,7 +92,7 @@ O menu global DEVE aparecer em TODAS as paginas do curso.
           <span class="font-bold text-lg hidden sm:inline">Dashboard Mastery</span>
         </a>
         <span class="text-neutral-600">|</span>
-        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
+        <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a>
       </div>
 
       <!-- Trilhas com descricao -->

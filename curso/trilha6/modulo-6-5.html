@@ -1,12 +1,35 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="dark">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>6.5 Geracao de Assets | Projeto Animacao | VisionPro</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
+<!DOCTYPE html> <html lang="pt-BR" class="dark"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>6.5 Geracao de Assets | Projeto Animacao | VisionPro</title> <script src="https://cdn.tailwindcss.com"></script> <script> tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
@@ -16,175 +39,7 @@
           }
         }
       }
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    body { font-family: 'Inter', sans-serif; }
-    .prompt-box { background: linear-gradient(135deg, #1f2937 0%, #111827 100%); }
-    .copy-btn:active { transform: scale(0.95); }
-  
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body class="bg-dark-900 text-neutral-100 min-h-screen">
-
-  <!-- Navigation -->
-  <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex justify-between items-center h-16">
-        <div class="flex items-center space-x-4">
-          <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300 transition-colors">
-            <span class="text-3xl">🎬</span>
-            <span class="font-bold text-xl hidden sm:inline">VisionPro</span>
-          </a>
-          <span class="text-neutral-600">|</span>
-          <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">ARCKHÉ AI</a>
-        </div>
-        <div class="flex flex-col items-end space-y-1">
-          <div class="flex items-center space-x-1 sm:space-x-2">
-            <a href="../trilha1/index.html" class="px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-all">
-              <span class="sm:hidden">T1</span>
-              <span class="hidden sm:inline">Fundamentos</span>
-            </a>
-            <a href="../trilha2/index.html" class="px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-all">
-              <span class="sm:hidden">T2</span>
-              <span class="hidden sm:inline">Metodo</span>
-            </a>
-            <a href="../trilha3/index.html" class="px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-all">
-              <span class="sm:hidden">T3</span>
-              <span class="hidden sm:inline">Avancado</span>
-            </a>
-          </div>
-          <div class="flex items-center space-x-1 sm:space-x-2">
-            <a href="../trilha4/index.html" class="px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-all">
-              <span class="sm:hidden">T4</span>
-              <span class="hidden sm:inline">Labs</span>
-            </a>
-            <a href="../trilha5/index.html" class="px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-all">
-              <span class="sm:hidden">T5</span>
-              <span class="hidden sm:inline">Marketing</span>
-            </a>
-            <a href="index.html" class="px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-500/10 text-cyan-400">
-              <span class="sm:hidden">T6</span>
-              <span class="hidden sm:inline">Animacao</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Header -->
-  <header class="bg-gradient-to-b from-cyan-900/20 to-dark-900 border-b border-dark-600">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div class="flex items-center space-x-3 mb-4">
-        <a href="index.html" class="text-cyan-400 hover:text-cyan-300 text-sm">← Trilha 6</a>
-        <span class="text-neutral-600">|</span>
-        <span class="px-2 py-0.5 bg-pink-500/20 text-pink-400 text-xs rounded">PRODUCAO</span>
-      </div>
-      <div class="flex items-center gap-4 mb-4">
-        <span class="w-14 h-14 bg-cyan-500/20 text-cyan-400 rounded-2xl flex items-center justify-center font-bold text-xl">6.5</span>
-        <div>
-          <h1 class="text-2xl sm:text-3xl font-bold">Geracao de Assets</h1>
-          <p class="text-neutral-400 text-sm mt-1">90 min • Projeto Luna e Pip</p>
-        </div>
-      </div>
-      <p class="text-neutral-300 max-w-2xl">
-        Neste modulo voce vai gerar todos os assets visuais necessarios: poses dos personagens, expressoes faciais, lip sync shapes e efeitos magicos.
-      </p>
-    </div>
-  </header>
-
-  <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-    <!-- Topico 1 -->
-    <section class="mb-16">
-      <div class="flex items-center gap-4 mb-6">
-        <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold text-lg">1</div>
-        <h2 class="text-xl sm:text-2xl font-bold">Poses da Luna</h2>
-      </div>
-
-      <div class="bg-dark-800 rounded-2xl p-6 border border-dark-600 mb-6">
-        <p class="text-neutral-300 mb-6">
-          Biblioteca de poses da Luna para todas as acoes necessarias nos episodios.
-        </p>
-
-        <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 1: Poses de Acao Luna</h3>
-
-        <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4">
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span>
-            <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors">
-              Copiar
-            </button>
-          </div>
-          <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Character pose sheet of Luna, 8-year-old girl with curly brown pigtails in olive cardigan, showing multiple action poses: walking, running, jumping, sitting, pointing, reaching up, crouching down, looking back, waving, standing confident, soft watercolor children's book style, consistent character design, white background, animation reference --ar 3:2 --style raw --v 6.1</pre>
-        </div>
-
-        <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 2: Poses Emocionais Luna</h3>
-
-        <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4">
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span>
-            <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors">
-              Copiar
-            </button>
-          </div>
-          <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Character pose sheet of Luna, 8-year-old girl, emotional body language poses: excited jumping with arms up, scared hugging herself, curious leaning forward, sad shoulders slumped, happy spinning, determined fists clenched, surprised stepping back, tired yawning, soft watercolor children's book style, white background, animation reference sheet --ar 3:2 --style raw --v 6.1</pre>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Topico 2 -->
-    <section class="mb-16">
-      <div class="flex items-center gap-4 mb-6">
-        <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold text-lg">2</div>
-        <h2 class="text-xl sm:text-2xl font-bold">Poses e Cores da Pip</h2>
-      </div>
-
-      <div class="bg-dark-800 rounded-2xl p-6 border border-dark-600 mb-6">
-        <p class="text-neutral-300 mb-6">
-          Pip em cada cor emocional com poses correspondentes.
-        </p>
-
-        <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 3: Pip Pose Library</h3>
-
-        <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4">
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs text-cyan-400 font-semibold">PROMPT PARA COPIAR</span>
-            <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors">
-              Copiar
-            </button>
-          </div>
-          <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Liste todas as combinacoes de poses + cores da Pip necessarias para os 5 episodios.
+    } </script> <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Atkinson+Hyperlegible&display=swap" rel="stylesheet"> <style>body{font-family:Inter,sans-serif}.prompt-box{background:linear-gradient(135deg,#1f2937 0,#111827 100%)}.copy-btn:active{transform:scale(.95)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel] body{background:#F6F1E7;color:#2A2620}html[data-theme=sepia] body{background:#ECE0C9;color:#43331F}html[data-theme=escuro] body{background:#0E0D14;color:#ECE6D9}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-font=serif] body{font-family:var(--serif,Georgia,"Times New Roman",serif)}html[data-font=sans] body{font-family:var(--sans,system-ui,Segoe UI,Roboto,sans-serif)}html[data-line-width="62"],html[data-line-width=estreito] main,html[data-line-width="62"] .wrap,html[data-line-width="62"] .container,html[data-line-width="62"] .content{max-width:54ch;margin-left:auto;margin-right:auto}html[data-line-width="70"],html[data-line-width=largo] main,html[data-line-width="70"] .wrap,html[data-line-width="70"] .container,html[data-line-width="70"] .content{max-width:78ch;margin-left:auto;margin-right:auto}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body class="bg-dark-900 text-neutral-100 min-h-screen"> <nav class="sticky top-0 z-50 bg-dark-900/95 backdrop-blur-sm border-b border-dark-600"> <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"> <div class="flex justify-between items-center h-16"> <div class="flex items-center space-x-4"> <a href="../../index.html" class="flex items-center space-x-2 text-yellow-400 hover:text-yellow-300 transition-colors"> <span class="text-3xl">🎬</span> <span class="font-bold text-xl hidden sm:inline">VisionPro</span> </a> <span class="text-neutral-600">|</span> <a href="https://linnoff88-dev.github.io/arckhe-ai/" target="_blank" class="text-sky-400 hover:text-sky-300 text-sm font-medium">Arckhé</a> </div> <div class="flex flex-col items-end space-y-1"> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../trilha1/index.html" class="px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-neutral-400 hover:text-emerald-400 hover:bg-emerald-500/10 transition-all"> <span class="sm:hidden">T1</span> <span class="hidden sm:inline">Fundamentos</span> </a> <a href="../trilha2/index.html" class="px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-neutral-400 hover:text-blue-400 hover:bg-blue-500/10 transition-all"> <span class="sm:hidden">T2</span> <span class="hidden sm:inline">Metodo</span> </a> <a href="../trilha3/index.html" class="px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-neutral-400 hover:text-purple-400 hover:bg-purple-500/10 transition-all"> <span class="sm:hidden">T3</span> <span class="hidden sm:inline">Avancado</span> </a> </div> <div class="flex items-center space-x-1 sm:space-x-2"> <a href="../trilha4/index.html" class="px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-neutral-400 hover:text-amber-400 hover:bg-amber-500/10 transition-all"> <span class="sm:hidden">T4</span> <span class="hidden sm:inline">Labs</span> </a> <a href="../trilha5/index.html" class="px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold text-neutral-400 hover:text-rose-400 hover:bg-rose-500/10 transition-all"> <span class="sm:hidden">T5</span> <span class="hidden sm:inline">Marketing</span> </a> <a href="index.html" class="px-2 sm:px-3 py-1 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-500/10 text-cyan-400"> <span class="sm:hidden">T6</span> <span class="hidden sm:inline">Animacao</span> </a> </div> </div> </div> </div> </nav> <header class="bg-gradient-to-b from-cyan-900/20 to-dark-900 border-b border-dark-600"> <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <div class="flex items-center space-x-3 mb-4"> <a href="index.html" class="text-cyan-400 hover:text-cyan-300 text-sm">← Trilha 6</a> <span class="text-neutral-600">|</span> <span class="px-2 py-0.5 bg-pink-500/20 text-pink-400 text-xs rounded">PRODUCAO</span> </div> <div class="flex items-center gap-4 mb-4"> <span class="w-14 h-14 bg-cyan-500/20 text-cyan-400 rounded-2xl flex items-center justify-center font-bold text-xl">6.5</span> <div> <h1 class="text-2xl sm:text-3xl font-bold">Geracao de Assets</h1> <p class="text-neutral-400 text-sm mt-1">90 min • Projeto Luna e Pip</p> </div> </div> <p class="text-neutral-300 max-w-2xl"> Neste modulo voce vai gerar todos os assets visuais necessarios: poses dos personagens, expressoes faciais, lip sync shapes e efeitos magicos. </p> </div> </header> <main class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12"> <section class="mb-16"> <div class="flex items-center gap-4 mb-6"> <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold text-lg">1</div> <h2 class="text-xl sm:text-2xl font-bold">Poses da Luna</h2> </div> <div class="bg-dark-800 rounded-2xl p-6 border border-dark-600 mb-6"> <p class="text-neutral-300 mb-6"> Biblioteca de poses da Luna para todas as acoes necessarias nos episodios. </p> <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 1: Poses de Acao Luna</h3> <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4"> <div class="flex justify-between items-start mb-3"> <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span> <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors"> Copiar </button> </div> <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Character pose sheet of Luna, 8-year-old girl with curly brown pigtails in olive cardigan, showing multiple action poses: walking, running, jumping, sitting, pointing, reaching up, crouching down, looking back, waving, standing confident, soft watercolor children's book style, consistent character design, white background, animation reference --ar 3:2 --style raw --v 6.1</pre> </div> <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 2: Poses Emocionais Luna</h3> <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4"> <div class="flex justify-between items-start mb-3"> <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span> <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors"> Copiar </button> </div> <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Character pose sheet of Luna, 8-year-old girl, emotional body language poses: excited jumping with arms up, scared hugging herself, curious leaning forward, sad shoulders slumped, happy spinning, determined fists clenched, surprised stepping back, tired yawning, soft watercolor children's book style, white background, animation reference sheet --ar 3:2 --style raw --v 6.1</pre> </div> </div> </section> <section class="mb-16"> <div class="flex items-center gap-4 mb-6"> <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold text-lg">2</div> <h2 class="text-xl sm:text-2xl font-bold">Poses e Cores da Pip</h2> </div> <div class="bg-dark-800 rounded-2xl p-6 border border-dark-600 mb-6"> <p class="text-neutral-300 mb-6"> Pip em cada cor emocional com poses correspondentes. </p> <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 3: Pip Pose Library</h3> <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4"> <div class="flex justify-between items-start mb-3"> <span class="text-xs text-cyan-400 font-semibold">PROMPT PARA COPIAR</span> <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors"> Copiar </button> </div> <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Liste todas as combinacoes de poses + cores da Pip necessarias para os 5 episodios.
 
 CORES EMOCIONAIS:
 - Azul: Calma, paz
@@ -212,85 +67,7 @@ Crie tabela de quais combinacoes cor+pose sao necessarias:
 |------|------|---------|------|-------|------|
 | ... | | | | | |
 
-Priorize as mais usadas.</pre>
-        </div>
-
-        <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 4: Pip Laranja Poses</h3>
-
-        <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4">
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span>
-            <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors">
-              Copiar
-            </button>
-          </div>
-          <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Cute magical fox character Pip in warm orange fur color (happy emotion), multiple poses on white background: jumping joyfully, running playfully, tail wagging, nuzzling, rolling happily, sitting with big smile, ears perked up, soft watercolor children's book illustration, sparkles and magical particles, animation pose reference sheet --ar 3:2 --style raw --v 6.1</pre>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Topico 3 -->
-    <section class="mb-16">
-      <div class="flex items-center gap-4 mb-6">
-        <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold text-lg">3</div>
-        <h2 class="text-xl sm:text-2xl font-bold">Expressoes Faciais</h2>
-      </div>
-
-      <div class="bg-dark-800 rounded-2xl p-6 border border-dark-600 mb-6">
-        <p class="text-neutral-300 mb-6">
-          Expression sheets completos para Luna e Pip.
-        </p>
-
-        <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 5: Expression Sheet Luna Completo</h3>
-
-        <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4">
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span>
-            <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors">
-              Copiar
-            </button>
-          </div>
-          <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Detailed expression sheet of Luna character face, 8-year-old girl with curly brown hair and big hazel eyes, 12 expressions in grid: neutral, happy smile, big laugh, sad crying, worried anxious, scared wide eyes, surprised open mouth, curious raised eyebrow, determined focused, sleepy tired, angry pouty, loving tender, soft watercolor style, children's book illustration, white background --ar 1:1 --style raw --v 6.1</pre>
-        </div>
-
-        <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 6: Expression Sheet Pip</h3>
-
-        <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4">
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span>
-            <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors">
-              Copiar
-            </button>
-          </div>
-          <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Expression sheet of magical fox Pip character face, cute oversized ears and big sparkly eyes, 12 expressions showing different emotions: calm peaceful, excited happy, curious tilted head, scared ears flat, playful tongue out, sleepy half-closed eyes, surprised wide eyes, loving affectionate, alert ears up, sad droopy, confused, mischievous, soft watercolor children's book style, white background --ar 1:1 --style raw --v 6.1</pre>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Topico 4 -->
-    <section class="mb-16">
-      <div class="flex items-center gap-4 mb-6">
-        <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold text-lg">4</div>
-        <h2 class="text-xl sm:text-2xl font-bold">Lip Sync Shapes</h2>
-      </div>
-
-      <div class="bg-dark-800 rounded-2xl p-6 border border-dark-600 mb-6">
-        <p class="text-neutral-300 mb-6">
-          Formas de boca da Luna para sincronizacao labial dos dialogos.
-        </p>
-
-        <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 7: Phoneme Shapes</h3>
-
-        <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4">
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs text-cyan-400 font-semibold">PROMPT PARA COPIAR</span>
-            <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors">
-              Copiar
-            </button>
-          </div>
-          <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Crie um guia de lip sync para a personagem Luna com as formas de boca necessarias.
+Priorize as mais usadas.</pre> </div> <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 4: Pip Laranja Poses</h3> <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4"> <div class="flex justify-between items-start mb-3"> <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span> <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors"> Copiar </button> </div> <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Cute magical fox character Pip in warm orange fur color (happy emotion), multiple poses on white background: jumping joyfully, running playfully, tail wagging, nuzzling, rolling happily, sitting with big smile, ears perked up, soft watercolor children's book illustration, sparkles and magical particles, animation pose reference sheet --ar 3:2 --style raw --v 6.1</pre> </div> </div> </section> <section class="mb-16"> <div class="flex items-center gap-4 mb-6"> <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold text-lg">3</div> <h2 class="text-xl sm:text-2xl font-bold">Expressoes Faciais</h2> </div> <div class="bg-dark-800 rounded-2xl p-6 border border-dark-600 mb-6"> <p class="text-neutral-300 mb-6"> Expression sheets completos para Luna e Pip. </p> <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 5: Expression Sheet Luna Completo</h3> <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4"> <div class="flex justify-between items-start mb-3"> <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span> <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors"> Copiar </button> </div> <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Detailed expression sheet of Luna character face, 8-year-old girl with curly brown hair and big hazel eyes, 12 expressions in grid: neutral, happy smile, big laugh, sad crying, worried anxious, scared wide eyes, surprised open mouth, curious raised eyebrow, determined focused, sleepy tired, angry pouty, loving tender, soft watercolor style, children's book illustration, white background --ar 1:1 --style raw --v 6.1</pre> </div> <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 6: Expression Sheet Pip</h3> <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4"> <div class="flex justify-between items-start mb-3"> <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span> <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors"> Copiar </button> </div> <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Expression sheet of magical fox Pip character face, cute oversized ears and big sparkly eyes, 12 expressions showing different emotions: calm peaceful, excited happy, curious tilted head, scared ears flat, playful tongue out, sleepy half-closed eyes, surprised wide eyes, loving affectionate, alert ears up, sad droopy, confused, mischievous, soft watercolor children's book style, white background --ar 1:1 --style raw --v 6.1</pre> </div> </div> </section> <section class="mb-16"> <div class="flex items-center gap-4 mb-6"> <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold text-lg">4</div> <h2 class="text-xl sm:text-2xl font-bold">Lip Sync Shapes</h2> </div> <div class="bg-dark-800 rounded-2xl p-6 border border-dark-600 mb-6"> <p class="text-neutral-300 mb-6"> Formas de boca da Luna para sincronizacao labial dos dialogos. </p> <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 7: Phoneme Shapes</h3> <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4"> <div class="flex justify-between items-start mb-3"> <span class="text-xs text-cyan-400 font-semibold">PROMPT PARA COPIAR</span> <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors"> Copiar </button> </div> <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Crie um guia de lip sync para a personagem Luna com as formas de boca necessarias.
 
 FONEMAS BASICOS (Portugues):
 
@@ -327,46 +104,7 @@ FONEMAS BASICOS (Portugues):
 - Quando aplicar
 
 REFERENCIA RAPIDA:
-Crie tabela de palavras comuns da Luna e quais shapes usar.</pre>
-        </div>
-
-        <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 8: Mouth Shapes Midjourney</h3>
-
-        <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4">
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span>
-            <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors">
-              Copiar
-            </button>
-          </div>
-          <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Lip sync mouth shapes reference sheet for Luna character, 8-year-old girl face, showing 8 different mouth positions for animation: closed neutral, open A sound, O/U rounded, E/I smile, F/V teeth on lip, L tongue, wide surprise, small worried, consistent character design, soft watercolor children's book style, clear educational reference, white background --ar 16:9 --style raw --v 6.1</pre>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Topico 5 -->
-    <section class="mb-16">
-      <div class="flex items-center gap-4 mb-6">
-        <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold text-lg">5</div>
-        <h2 class="text-xl sm:text-2xl font-bold">Efeitos Magicos</h2>
-      </div>
-
-      <div class="bg-dark-800 rounded-2xl p-6 border border-dark-600 mb-6">
-        <p class="text-neutral-300 mb-6">
-          Particulas, brilhos e efeitos visuais para momentos magicos.
-        </p>
-
-        <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 9: FX Design</h3>
-
-        <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4">
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs text-cyan-400 font-semibold">PROMPT PARA COPIAR</span>
-            <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors">
-              Copiar
-            </button>
-          </div>
-          <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Crie designs para os efeitos magicos de "Luna e Pip".
+Crie tabela de palavras comuns da Luna e quais shapes usar.</pre> </div> <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 8: Mouth Shapes Midjourney</h3> <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4"> <div class="flex justify-between items-start mb-3"> <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span> <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors"> Copiar </button> </div> <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Lip sync mouth shapes reference sheet for Luna character, 8-year-old girl face, showing 8 different mouth positions for animation: closed neutral, open A sound, O/U rounded, E/I smile, F/V teeth on lip, L tongue, wide surprise, small worried, consistent character design, soft watercolor children's book style, clear educational reference, white background --ar 16:9 --style raw --v 6.1</pre> </div> </div> </section> <section class="mb-16"> <div class="flex items-center gap-4 mb-6"> <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold text-lg">5</div> <h2 class="text-xl sm:text-2xl font-bold">Efeitos Magicos</h2> </div> <div class="bg-dark-800 rounded-2xl p-6 border border-dark-600 mb-6"> <p class="text-neutral-300 mb-6"> Particulas, brilhos e efeitos visuais para momentos magicos. </p> <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 9: FX Design</h3> <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4"> <div class="flex justify-between items-start mb-3"> <span class="text-xs text-cyan-400 font-semibold">PROMPT PARA COPIAR</span> <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors"> Copiar </button> </div> <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Crie designs para os efeitos magicos de "Luna e Pip".
 
 EFEITOS NECESSARIOS:
 
@@ -404,46 +142,7 @@ EFEITOS NECESSARIOS:
 PARA CADA EFEITO:
 - Descricao visual
 - Animacao sugerida
-- Prompt Midjourney</pre>
-        </div>
-
-        <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 10: Magic FX Midjourney</h3>
-
-        <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4">
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span>
-            <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors">
-              Copiar
-            </button>
-          </div>
-          <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Magical visual effects sprite sheet for children's animation: glowing particles in blue gold purple and green colors, sparkle bursts, fairy dust trails, soft glow orbs, fireflies, magical aura swirls, transformation shimmer, bioluminescent elements, transparent PNG style, soft watercolor aesthetic, white background, animation VFX reference --ar 3:2 --style raw --v 6.1</pre>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Topico 6 -->
-    <section class="mb-16">
-      <div class="flex items-center gap-4 mb-6">
-        <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold text-lg">6</div>
-        <h2 class="text-xl sm:text-2xl font-bold">Organizacao de Assets</h2>
-      </div>
-
-      <div class="bg-dark-800 rounded-2xl p-6 border border-dark-600 mb-6">
-        <p class="text-neutral-300 mb-6">
-          Sistema de nomenclatura e organizacao para todos os assets gerados.
-        </p>
-
-        <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 11: Sistema de Asset Management</h3>
-
-        <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4">
-          <div class="flex justify-between items-start mb-3">
-            <span class="text-xs text-cyan-400 font-semibold">PROMPT PARA COPIAR</span>
-            <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors">
-              Copiar
-            </button>
-          </div>
-          <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Crie um sistema de organizacao de assets para a producao de "Luna e Pip".
+- Prompt Midjourney</pre> </div> <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 10: Magic FX Midjourney</h3> <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4"> <div class="flex justify-between items-start mb-3"> <span class="text-xs text-cyan-400 font-semibold">PROMPT MIDJOURNEY</span> <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors"> Copiar </button> </div> <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Magical visual effects sprite sheet for children's animation: glowing particles in blue gold purple and green colors, sparkle bursts, fairy dust trails, soft glow orbs, fireflies, magical aura swirls, transformation shimmer, bioluminescent elements, transparent PNG style, soft watercolor aesthetic, white background, animation VFX reference --ar 3:2 --style raw --v 6.1</pre> </div> </div> </section> <section class="mb-16"> <div class="flex items-center gap-4 mb-6"> <div class="w-12 h-12 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400 font-bold text-lg">6</div> <h2 class="text-xl sm:text-2xl font-bold">Organizacao de Assets</h2> </div> <div class="bg-dark-800 rounded-2xl p-6 border border-dark-600 mb-6"> <p class="text-neutral-300 mb-6"> Sistema de nomenclatura e organizacao para todos os assets gerados. </p> <h3 class="text-lg font-semibold text-cyan-400 mb-4">Prompt 11: Sistema de Asset Management</h3> <div class="prompt-box rounded-xl p-5 border border-dark-600 mb-4"> <div class="flex justify-between items-start mb-3"> <span class="text-xs text-cyan-400 font-semibold">PROMPT PARA COPIAR</span> <button onclick="copyPrompt(this)" class="copy-btn px-3 py-1 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-400 text-xs rounded-lg transition-colors"> Copiar </button> </div> <pre class="text-sm text-neutral-300 whitespace-pre-wrap font-mono leading-relaxed">Crie um sistema de organizacao de assets para a producao de "Luna e Pip".
 
 ESTRUTURA DE PASTAS:
 LunaPip_Assets/
@@ -487,31 +186,7 @@ CHECKLIST DE ASSETS:
 [ ] Todos nomeados corretamente
 [ ] Resolucao consistente
 [ ] Formato correto (PNG transparente)
-[ ] Backup atualizado</pre>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Navegacao -->
-    <div class="flex justify-between items-center pt-8 border-t border-dark-600">
-      <a href="modulo-6-4.html" class="text-neutral-400 hover:text-white transition-colors">← Storyboard</a>
-      <a href="modulo-6-6.html" class="px-6 py-3 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-semibold transition-colors">Proximo: Audio →</a>
-    </div>
-
-  </main>
-
-  <!-- Footer -->
-  <footer class="border-t border-dark-600 bg-dark-800/50 mt-16">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-      <p class="text-center text-neutral-500 text-sm">
-        VisionPro - Projeto Guiado: Serie Animada Luna e Pip
-      </p>
-    </div>
-  </footer>
-
-  <script>
-    function copyPrompt(button) {
+[ ] Backup atualizado</pre> </div> </div> </section> <div class="flex justify-between items-center pt-8 border-t border-dark-600"> <a href="modulo-6-4.html" class="text-neutral-400 hover:text-white transition-colors">← Storyboard</a> <a href="modulo-6-6.html" class="px-6 py-3 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl font-semibold transition-colors">Proximo: Audio →</a> </div> </main> <footer class="border-t border-dark-600 bg-dark-800/50 mt-16"> <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8"> <p class="text-center text-neutral-500 text-sm"> VisionPro - Projeto Guiado: Serie Animada Luna e Pip </p> </div> </footer> <script> function copyPrompt(button) {
       const promptBox = button.closest('.prompt-box');
       const promptText = promptBox.querySelector('pre').textContent;
       navigator.clipboard.writeText(promptText).then(() => {
@@ -523,7 +198,45 @@ CHECKLIST DE ASSETS:
           button.classList.remove('bg-green-500/30', 'text-green-400');
         }, 2000);
       });
+    } </script> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
     }
-  </script>
-</body>
-</html>
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 
