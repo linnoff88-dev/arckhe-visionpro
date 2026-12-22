@@ -1,27 +1,27 @@
-[![arckhe-visionpro — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-visionpro/)
-
 # arckhe-visionpro — ARCKHÉ AI
 
-Conteúdo do ecossistema **ARCKHÉ AI** publicado neste repositório.
+[![arckhe-visionpro](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-visionpro/)
 
-**URL:** https://linnoff88-dev.github.io/arckhe-visionpro/
+**Conteúdo completo:** [https://linnoff88-dev.github.io/arckhe-visionpro/](https://linnoff88-dev.github.io/arckhe-visionpro/)
 
-## Estrutura
+## O que há neste repositório
 
-| Pasta | Conteúdo |
-|---|---|
-| `.bmad-core/` | Conteúdo publicado |
-| `.claude/` | Conteúdo publicado |
-| `curso/` | Conteúdo publicado |
-| `doc/` | Conteúdo publicado |
-| `docs/` | Conteúdo publicado |
-| `ref/` | Conteúdo publicado |
+- `curso`
+- `doc`
+- `docs`
+- `index.html`
+- `package-lock.json`
+- `package.json`
+- `ref`
 
-## Navegação
+## Na mesma família (N12)
 
-- [Página publicada](https://linnoff88-dev.github.io/arckhe-visionpro/)
-- [Repositório](https://github.com/linnoff88-dev/arckhe-visionpro)
+Outros projetos do núcleo **N12** — 3D, visual e criativo:
+
+- [astra3d](https://linnoff88-dev.github.io/arckhe-astra3d/guia/)
+- [foto-muda-so-o-detalhe](https://linnoff88-dev.github.io/arckhe-foto-muda-so-o-detalhe/guia/)
+- [astra63-lab](https://linnoff88-dev.github.io/arckhe-astra63-lab/guia/)
 
 ---
 
-ARCKHÉ AI · [linnoff88-dev/arckhe-visionpro](https://github.com/linnoff88-dev/arckhe-visionpro)
+ARCKHÉ AI · [arckhe-visionpro](https://github.com/linnoff88-dev/arckhe-visionpro)
